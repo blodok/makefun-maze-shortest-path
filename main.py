@@ -193,12 +193,17 @@ def switch_to_cell_bfs(maze, frontier, unvisited, dist, exit_, width):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as handle:
+    # The grader mounts the case at /input and /output and names those
+    # directories in MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR; local runs
+    # hand over other directories through the same variables.
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(input_dir)[0]
+    with open(os.path.join(input_dir, name), "rb") as handle:
         data = handle.read()
     answers = [str(solve(maze)) for maze in data.split(b"\n\n")]
     stem = name[:-3] if name.endswith(".in") else name
-    with open("/output/" + stem + ".out", "w") as handle:
+    with open(os.path.join(output_dir, stem + ".out"), "w") as handle:
         handle.write("\n".join(answers) + "\n")
 
 
